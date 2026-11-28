@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function MemoriCase() {
   return (
     <CaseLayout
-      meta="01 — Memori · iOS app · Apple Developer Academy · 2026"
+      meta="02 — Memori · iOS app · Apple Developer Academy · 2026"
       title={["Journals ask for an essay.", <>Most days give you <span className="serif" style={{ letterSpacing: "-0.03em" }}>three photos and a song.</span></>]}
       lede="Memori is a native iOS journal that keeps a day as fragments (photos, a line, a quote, its soundtrack) and files them into chapters you want to reopen."
       hero={
@@ -42,7 +42,7 @@ export default function MemoriCase() {
         { id: "code", label: "In code" },
         { id: "learned", label: "What we learned" },
       ]}
-      next={{ href: "/work/betty", label: "Next case · 02", title: <>Betty, <span className="serif">a private AI</span></>, style: { background: "#2D2AD6", color: "#FFFFFF" } }}
+      next={{ href: "/work/betty", label: "Next case · 03", title: <>Betty, <span className="serif">a private AI</span></>, style: { background: "#2D2AD6", color: "#FFFFFF" } }}
     >
       <Summary
         accent="#C2481C"

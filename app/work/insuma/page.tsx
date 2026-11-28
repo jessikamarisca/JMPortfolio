@@ -64,7 +64,7 @@ const pill = (ok: boolean) => ({ padding: "3px 7px", borderRadius: 3, background
 export default function InsumaCase() {
   return (
     <CaseLayout
-      meta="03 — Insuma · Growth & experimentation · Alicorp · 2025"
+      meta="04 — Insuma · Growth & experimentation · Alicorp · 2025"
       title={["41 experiments, one goal:", <>customers who buy <span className="serif" style={{ letterSpacing: "-0.03em" }}>without a sales rep.</span></>]}
       lede="Insuma is Alicorp’s B2B e-commerce for bakeries, restaurants and small businesses in Peru. In 2025 I ran its experimentation programme end to end: I defined the hypotheses, designed the variants, shipped them through Insider and read the results."
       hero={
@@ -95,7 +95,7 @@ export default function InsumaCase() {
         { id: "stories", label: "Insuma Stories" },
         { id: "programme", label: "How I ran it" },
       ]}
-      next={{ href: "/work/sphere", label: "Next case · 04", title: <span className="serif">Sphere</span>, style: { background: "#000099", color: "#FFFFFF" } }}
+      next={{ href: "/work/sphere", label: "Next case · 05", title: <span className="serif">Sphere</span>, style: { background: "#000099", color: "#FFFFFF" } }}
     >
       <Summary
         accent={ORANGE}

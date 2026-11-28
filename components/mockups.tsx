@@ -69,3 +69,23 @@ export function Labeled({ label, children, note }: { label: string; children: Re
     </div>
   );
 }
+
+/** A small iPhone for home previews: the same bezel, corners and island as Phone, scaled to `width`. */
+export function MiniPhone({ img, width = 118, className, style }: {
+  img: Img;
+  width?: number;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const k = width / 232;
+  return (
+    <div className={className} style={{ position: "absolute", width, aspectRatio: "9 / 19.5", ...style }}>
+      <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 40 * k, background: "#121212", padding: 8 * k, boxShadow: "0 0 0 1px #3a3a3a, 0 20px 40px rgba(14, 42, 71, .35)" }}>
+        <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: 32 * k, overflow: "hidden", background: "#FFFFFF" }}>
+          <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes={`${Math.round(width)}px`} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top", display: "block" }} />
+        </div>
+        <span aria-hidden="true" style={{ position: "absolute", left: "50%", top: 15 * k, width: "30%", height: 20 * k, marginLeft: "-15%", borderRadius: 12 * k, background: "#121212" }} />
+      </div>
+    </div>
+  );
+}
