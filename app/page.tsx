@@ -146,7 +146,7 @@ export default function Home() {
               <span className="big serif" style={{ fontSize: "clamp(72px, 11vw, 176px)", lineHeight: 0.85, letterSpacing: "-0.03em", color: "#F2BB05" }}>Gut Check</span>
               <span style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 <span style={{ fontSize: "clamp(20px, 1.8vw, 26px)", fontWeight: 600, lineHeight: 1.25, maxWidth: "30ch" }}>A coin flip gives you an answer. Your reaction tells you what you wanted.</span>
-                <span style={{ fontSize: 16, color: "#A3A3AE" }}>Best project of 55 · 7 interviews · 7 usability tests</span>
+                <span style={{ fontSize: 16, color: "#A3A3AE" }}>TestFlight beta · 7 interviews · 7 usability tests</span>
                 <span aria-hidden="true" style={{ display: "flex", gap: 8 }}>
                   {["#FF5B22", "#3939FF", "#F2BB05", "#DBB8FF", "#AEE6ED"].map((c) => <span key={c} style={{ width: 14, height: 14, borderRadius: 999, background: c }} />)}
                 </span>

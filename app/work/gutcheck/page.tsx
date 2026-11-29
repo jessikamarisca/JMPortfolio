@@ -6,7 +6,7 @@ import { PhoneVideo } from "@/components/phone-video";
 
 export const metadata: Metadata = {
   title: "Gut Check, decide with your gut",
-  description: "Gut Check helps people decide: Reflect for big decisions, with AI-written what-if questions and a walk, and Turbo for small ones, a game of seconds. Best project of 55 at the Apple Developer Academy.",
+  description: "Gut Check helps people decide: Reflect for big decisions, with AI-written what-if questions and a walk, and Turbo for small ones, a game of seconds. Designed and built in 4 weeks at the Apple Developer Academy.",
 };
 
 const ELECTRIC = "#3939FF";
@@ -33,7 +33,7 @@ export default function GutCheckCase() {
         { term: "My role", value: "Product designer · designed the whole app and its mascots, and designed and coded Turbo mode in SwiftUI" },
         { term: "Team", value: "Why Not Studio · 5 people (Kowsar, Isabel, Andrea, Luca and me), Apple Developer Academy, Naples" },
         { term: "Built with", value: "SwiftUI · Foundation Models · Speech · WatchKit · Live Activities" },
-        { term: "Status", value: "Best project of 55 · TestFlight beta · App Store next" },
+        { term: "Status", value: <><a href="https://testflight.apple.com/join/psAknf9p" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>TestFlight beta</a> · App Store next</> },
       ]}
       toc={[
         { id: "summary", label: "In 30 seconds" },
@@ -53,7 +53,7 @@ export default function GutCheckCase() {
           ["The problem", "Deciding is overwhelming. And a coin flip doesn’t help because of what it says, but because of how you feel when you see it."],
           ["What we did", "A focused app in 4 weeks: research on decision-making, 7 interviews, a survey and 7 usability tests. Then Figma, mascots and SwiftUI."],
           ["The key decision", "Two modes for two kinds of decisions, and AI only where it makes the app better: writing what-if questions about your own dilemma."],
-          ["The result", "Chosen as the best project of 55 by mentors and peers, and encouraged to ship it to the App Store."],
+          ["The result", "A working beta on TestFlight, and strong feedback from mentors and peers encouraging us to ship it to the App Store."],
         ]}
       />
 
@@ -219,15 +219,16 @@ export default function GutCheckCase() {
       <section id="learned" className="reveal" style={{ padding: "clamp(24px, 3vw, 40px)", borderRadius: 6, background: NIGHT, color: "#FFFFFF" }}>
         <h2 style={{ fontWeight: 800, fontSize: "clamp(32px, 3.4vw, 48px)", letterSpacing: "-0.045em" }}>08 What we <span className="serif" style={{ color: GOLD }}>learned</span></h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 16 }}>
-          {[["#1", "of 55 projects"], ["2", "modes, one per kind of decision"], ["4", "weeks to a working beta"]].map(([n, l]) => (
+          {[["14", "interviews and usability tests"], ["2", "modes, one per kind of decision"], ["4", "weeks to a working beta"]].map(([n, l]) => (
             <div key={l} style={{ display: "flex", flexDirection: "column", gap: 4 }}>
               <span className="num" style={{ fontSize: "clamp(56px, 6vw, 96px)", letterSpacing: "-0.06em" }}>{n}</span>
               <span style={{ fontSize: 16, fontWeight: 600 }}>{l}</span>
             </div>
           ))}
         </div>
-        <p style={{ maxWidth: "60ch", fontSize: 18, lineHeight: 1.55 }}>Mentors and peers chose Gut Check as the best project of the cohort and encouraged us to put it on the App Store. What we take with us: a playful surface can carry a serious job, and AI is worth adding only when people would miss it if it were gone.</p>
+        <p style={{ maxWidth: "60ch", fontSize: 18, lineHeight: 1.55 }}>Mentors and peers encouraged us to put Gut Check on the App Store. What we take with us: a playful surface can carry a serious job, and AI is worth adding only when people would miss it if it were gone.</p>
         <p className="serif" style={{ fontSize: "clamp(32px, 3.6vw, 52px)", lineHeight: 1.05, color: GOLD }}>The choice is still yours.</p>
+        <a href="https://testflight.apple.com/join/psAknf9p" target="_blank" rel="noopener noreferrer" style={{ alignSelf: "flex-start", padding: "14px 22px", borderRadius: 999, background: GOLD, color: NIGHT, fontWeight: 700, fontSize: 16, textDecoration: "none" }}>Try it on TestFlight ↗</a>
       </section>
     </CaseLayout>
   );
