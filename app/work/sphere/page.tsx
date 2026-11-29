@@ -27,7 +27,7 @@ const ROWS: { img: { src: string; alt: string; width: number; height: number }; 
 export default function SphereCase() {
   return (
     <CaseLayout
-      meta="04 — Sphere · iOS app concept · Master’s in UX Design, Elisava · 2023"
+      meta="05 — Sphere · iOS app concept · Master’s in UX Design, Elisava · 2023"
       title={["Mood trackers ask how you feel.", <>Sphere helps you <span className="serif" style={{ letterSpacing: "-0.03em" }}>do something about it.</span></>]}
       lede="A mood tracker that turns a daily check-in into activities nearby, picked for how you feel. Designed during my master’s at Elisava in Barcelona. Zama Health acquired it to rebuild the whole flow for US college athletes, and I led that 0-to-1 product design."
       hero={
@@ -54,7 +54,7 @@ export default function SphereCase() {
         { id: "zama", label: "Zama Health" },
         { id: "learned", label: "What I learned" },
       ]}
-      next={{ href: "/work/memori", label: "Back to the start · 01", title: <span className="serif">Memori</span>, style: { background: "var(--lilac)", color: "var(--ink)" } }}
+      next={{ href: "/work/gutcheck", label: "Back to the start · 01", title: <span className="serif">Gut Check</span>, style: { background: "#3939FF", color: "#FFFFFF" } }}
     >
       <Summary
         accent={BLUE}

@@ -21,7 +21,7 @@ const TESTS: [string, string][] = [
 export default function BettyCase() {
   return (
     <CaseLayout
-      meta="02 — Betty · Alicorp’s private AI · Product design lead · 2025"
+      meta="03 — Betty · Alicorp’s private AI · Product design lead · 2025"
       title={["Our researchers trusted ChatGPT", "more than our own AI.", <>So I redesigned it <span className="serif" style={{ letterSpacing: "-0.03em" }}>to earn that trust.</span></>]}
       lede="Betty is Alicorp’s internal AI. It runs on a private model, so research, financial and customer data never leaves the company. It worked; people just didn’t use it. I led design and research for Betty 2.0, from the first interview to the handoff."
       hero={
@@ -46,7 +46,7 @@ export default function BettyCase() {
         { id: "solution", label: "Betty 2.0" },
         { id: "impact", label: "Impact" },
       ]}
-      next={{ href: "/work/insuma", label: "Next case · 03", title: <>Insuma <span className="serif">experiments</span></>, style: { background: "#E8481E", color: "#14100D" } }}
+      next={{ href: "/work/insuma", label: "Next case · 04", title: <>Insuma <span className="serif">experiments</span></>, style: { background: "#E8481E", color: "#14100D" } }}
     >
       <Summary
         accent={BLUE}

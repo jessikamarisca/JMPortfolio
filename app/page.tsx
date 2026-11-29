@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { NaplesClock, WorkList, type WorkRow } from "@/components/home-client";
+import { MiniPhone } from "@/components/mockups";
+import { AvatarFollow } from "@/components/avatar-follow";
 import { PhoneVideo } from "@/components/phone-video";
 import { CONTACT, ContactLinks, SiteHeader } from "@/components/site";
 
@@ -18,7 +20,22 @@ const PETALS = Array.from({ length: 10 }, (_, k) => k * 36);
 
 const ROWS: WorkRow[] = [
   {
-    n: "02", title: "Betty", href: "/work/betty", bg: "#2D2AD6",
+    n: "02", title: "Memori", href: "/work/memori", bg: "var(--lilac)",
+    line: "A keepsake box, not a scrapbook. A native journal for a day’s photos, lines and songs.",
+    meta: "Apple Developer Academy · iOS app · 2026",
+    preview: (
+      <div style={{ position: "relative", width: "100%", height: "100%", background: "var(--lilac)", overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: 22, top: 20, display: "flex", flexDirection: "column", gap: 4 }}>
+          <span className="serif" style={{ fontSize: 44, lineHeight: 0.9 }}>Memori</span>
+          <span style={{ fontSize: 13, fontWeight: 600 }}>iOS journal · SwiftUI</span>
+        </div>
+        <span style={{ position: "absolute", left: 22, bottom: 20, padding: "6px 10px", borderRadius: 3, background: "var(--ink)", color: "var(--paper)", fontSize: 12, fontWeight: 800 }}>Save first, organise later</span>
+        <MiniPhone className="fl1" width={124} img={{ src: "/video/memori-chapters.jpg", alt: "", width: 590, height: 1282 }} style={{ right: 44, top: 22 }} />
+      </div>
+    ),
+  },
+  {
+    n: "03", title: "Betty", href: "/work/betty", bg: "#2D2AD6",
     line: "Alicorp’s private AI, redesigned so researchers could trust it.",
     meta: "Alicorp · AI product design lead · 2025",
     preview: (
@@ -33,7 +50,7 @@ const ROWS: WorkRow[] = [
     ),
   },
   {
-    n: "03", title: "Insuma", href: "/work/insuma", bg: "#E8481E",
+    n: "04", title: "Insuma", href: "/work/insuma", bg: "#E8481E",
     line: "41 experiments to get customers buying without a sales rep.",
     meta: "Alicorp · Growth & experimentation · 2025",
     preview: (
@@ -43,12 +60,12 @@ const ROWS: WorkRow[] = [
           <span style={{ fontSize: 14, fontWeight: 700 }}>experiments in 2025</span>
         </div>
         <span style={{ position: "absolute", left: 22, bottom: 20, padding: "6px 10px", borderRadius: 3, background: "#14100D", color: "var(--paper)", fontSize: 12, fontWeight: 800 }}>10,000 customers buying without a rep</span>
-        <Image className="fl2" src="/images/insuma/floating-banner.jpg" alt="" width={1080} height={1920} sizes="140px" style={{ position: "absolute", right: 34, top: 30, width: 140, height: "auto", borderRadius: 22, border: "5px solid #121212", boxShadow: "0 20px 40px rgba(20,16,13,.35)" }} />
+        <MiniPhone className="fl2" width={124} img={{ src: "/images/insuma/floating-banner.jpg", alt: "", width: 1080, height: 1920 }} style={{ right: 40, top: 22 }} />
       </div>
     ),
   },
   {
-    n: "04", title: "Sphere", href: "/work/sphere", bg: "#000099",
+    n: "05", title: "Sphere", href: "/work/sphere", bg: "#000099",
     line: "From master’s project to Zama Health’s product, later acquired by Volt Athletics.",
     meta: "Elisava · Wellbeing · 2023",
     preview: (
@@ -59,8 +76,8 @@ const ROWS: WorkRow[] = [
           <span style={{ fontSize: 13, fontWeight: 600 }}>Mood tracker · iOS</span>
         </div>
         <span style={{ position: "absolute", left: 22, bottom: 20, padding: "6px 10px", borderRadius: 3, background: "#FFC500", color: "var(--ink)", fontSize: 12, fontWeight: 800 }}>Acquired by Zama Health</span>
-        <Image className="fl1" src="/images/sphere/activities.jpg" alt="" width={418} height={922} sizes="138px" style={{ position: "absolute", right: 148, top: 36, width: 138, height: "auto", borderRadius: 22, border: "4px solid #0B0B2E", boxShadow: "0 20px 40px rgba(0,0,40,.5)" }} />
-        <Image className="fl2" src="/images/sphere/insights.jpg" alt="" width={316} height={738} sizes="132px" style={{ position: "absolute", right: 20, top: 74, width: 132, height: "auto", borderRadius: 22, border: "4px solid #F2F2F2", boxShadow: "0 20px 40px rgba(0,0,40,.5)" }} />
+        <MiniPhone className="fl1" width={118} img={{ src: "/images/sphere/activities.jpg", alt: "", width: 418, height: 922 }} style={{ right: 150, top: 26 }} />
+        <MiniPhone className="fl2" width={118} img={{ src: "/images/sphere/insights.jpg", alt: "", width: 316, height: 738 }} style={{ right: 22, top: 52 }} />
       </div>
     ),
   },
@@ -72,11 +89,15 @@ export default function Home() {
       <SiteHeader />
       <main id="main">
         <section className="wrap" style={{ paddingBlock: "clamp(40px, 7vw, 96px) clamp(48px, 6vw, 80px)", display: "flex", flexDirection: "column", gap: 48 }}>
-          <h1 className="h-display" style={{ fontSize: "clamp(48px, 8.6vw, 136px)" }}>
+          <div style={{ position: "relative" }}>
+          <div className="hero-avatar" style={{ position: "absolute", right: 0, bottom: -48 }}>
+            <AvatarFollow size="clamp(220px, 21vw, 320px)" />
+          </div>
+          <h1 className="h-display" style={{ fontSize: "clamp(36px, 8.6vw, 136px)" }}>
             <span className="line"><span>I design products</span></span>
             <span className="line l2">
               <span>
-                <Image src="/images/home/me-pill.jpg" alt="Jessika smiling" width={580} height={302} priority sizes="220px" style={{ height: "0.78em", width: "1.5em", objectFit: "cover", borderRadius: 999 }} />
+                <Image className="hero-pill" src="/images/home/me-pill.jpg" alt="Jessika smiling" width={580} height={302} priority sizes="220px" style={{ height: "0.78em", width: "1.5em", objectFit: "cover", borderRadius: 999 }} />
                 and <span className="serif mark">build</span> them
               </span>
             </span>
@@ -92,12 +113,13 @@ export default function Home() {
               </span>
             </span>
           </h1>
+          </div>
           <div className="fade-in" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "24px 64px", paddingTop: 24, borderTop: "2px solid var(--ink)" }}>
             <p style={{ flex: "1 1 420px", maxWidth: "52ch", fontSize: "clamp(18px, 1.4vw, 20px)", lineHeight: 1.5 }}>
               Peruvian product designer. I started in graphic design for fashion and e-commerce, did my UX master’s at Elisava in Barcelona, and I’m now at the Apple Developer Academy in Naples, learning to build everything I design.
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 16 }}>
-              <span style={{ fontWeight: 700 }}>Now: App 01 / 09 · Memori</span>
+              <span style={{ fontWeight: 700 }}>Now: App 02 / 09 · Gut Check</span>
               <span>Open to roles in Europe, the US and remote</span>
               <Link className="ul tap" href="#work" style={{ alignSelf: "flex-start", fontWeight: 700 }}>See selected work ↓</Link>
             </div>
@@ -115,20 +137,23 @@ export default function Home() {
         <section id="work" className="wrap" style={{ paddingBlock: "clamp(64px, 8vw, 120px)", display: "flex", flexDirection: "column", gap: 32, scrollMarginTop: 16 }}>
           <div className="section-head reveal">
             <h2 className="h-section">Selected work</h2>
-            <span className="serif" style={{ fontSize: 28 }}>(04)</span>
+            <span className="serif" style={{ fontSize: 28 }}>(05)</span>
           </div>
 
-          <Link className="feature reveal" href="/work/memori" style={{ background: "var(--lilac)" }}>
+          <Link className="feature reveal" href="/work/gutcheck" style={{ background: "radial-gradient(60% 70% at 0% 0%, rgba(91, 63, 214, .75), rgba(91, 63, 214, 0) 70%), radial-gradient(45% 55% at 100% 100%, rgba(242, 187, 5, .22), rgba(242, 187, 5, 0) 70%), #0B0B0F", color: "#FFFFFF" }}>
             <div style={{ flex: "1 1 460px", minWidth: 0, padding: "clamp(24px, 4vw, 56px)", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 40 }}>
-              <span style={{ fontSize: 16, fontWeight: 700 }}>01 — iOS app · SwiftUI · Apple Developer Academy · 2026</span>
-              <span className="big serif" style={{ fontSize: "clamp(72px, 11vw, 176px)", lineHeight: 0.85, letterSpacing: "-0.03em" }}>Memori</span>
+              <span style={{ fontSize: 16, fontWeight: 700 }}>01 — iOS and watchOS app · SwiftUI · Apple Developer Academy · 2026</span>
+              <span className="big serif" style={{ fontSize: "clamp(72px, 11vw, 176px)", lineHeight: 0.85, letterSpacing: "-0.03em", color: "#F2BB05" }}>Gut Check</span>
               <span style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                <span style={{ fontSize: "clamp(20px, 1.8vw, 26px)", fontWeight: 600, lineHeight: 1.25, maxWidth: "30ch" }}>A keepsake box, not a scrapbook. A native journal for a day’s photos, lines and songs.</span>
-                <span style={{ fontSize: 16 }}>60 surveyed · 5 interviews · 4 usability tests</span>
+                <span style={{ fontSize: "clamp(20px, 1.8vw, 26px)", fontWeight: 600, lineHeight: 1.25, maxWidth: "30ch" }}>A coin flip gives you an answer. Your reaction tells you what you wanted.</span>
+                <span style={{ fontSize: 16, color: "#A3A3AE" }}>TestFlight beta · 7 interviews · 7 usability tests</span>
+                <span aria-hidden="true" style={{ display: "flex", gap: 8 }}>
+                  {["#FF5B22", "#3939FF", "#F2BB05", "#DBB8FF", "#AEE6ED"].map((c) => <span key={c} style={{ width: 14, height: 14, borderRadius: 999, background: c }} />)}
+                </span>
               </span>
             </div>
             <div className="fimg" style={{ flex: "1 1 360px", minWidth: 0, minHeight: 520, display: "flex", alignItems: "center", justifyContent: "center", padding: "48px 24px" }}>
-              <PhoneVideo src="/video/memori-capture.mp4" poster="/video/memori-capture.jpg" label="Memori running on iPhone: creating a chapter called Trip to Napoli and picking photos" />
+              <PhoneVideo src="/video/gutcheck-turbo.mp4" poster="/video/gutcheck-turbo.jpg" label="Gut Check running on iPhone: a Turbo round where liquid-filled bubbles drain, get saved with taps or pop" />
             </div>
           </Link>
 
@@ -150,15 +175,17 @@ export default function Home() {
                 const k = i % MONTHS.length;
                 const first = k === 0;
                 return (
-                  <div key={i} className="app-tile" aria-hidden={i >= MONTHS.length} style={{ background: first ? "var(--lilac)" : k % 2 ? "var(--paper-2)" : "#E4D7C5" }}>
+                  <div key={i} className="app-tile" aria-hidden={i >= MONTHS.length} style={k === 1 ? { background: "#3939FF", color: "#FFFFFF" } : { background: first ? "var(--lilac)" : k % 2 ? "var(--paper-2)" : "#E4D7C5" }}>
                     {first ? (
                       <Image src="/images/memori/icon.png" alt="Memori app icon" width={900} height={900} sizes="72px" style={{ width: 72, height: 72, borderRadius: 16 }} />
+                    ) : k === 1 ? (
+                      <Image src="/images/gutcheck/icon.png" alt="Gut Check app icon" width={1024} height={1024} sizes="72px" style={{ width: 72, height: 72, borderRadius: 16 }} />
                     ) : (
                       <span aria-hidden="true" style={{ fontWeight: 800, fontSize: 72, letterSpacing: "-0.06em", lineHeight: 0.8, opacity: 0.6 }}>{String(k + 1).padStart(2, "0")}</span>
                     )}
                     <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
                       <span className="serif" style={{ fontSize: 34, lineHeight: 1 }}>{m}</span>
-                      <span style={{ fontSize: 15, fontWeight: 700 }}>{first ? "Memori" : "Coming soon"}</span>
+                      <span style={{ fontSize: 15, fontWeight: 700 }}>{first ? "Memori" : k === 1 ? "Gut Check" : "Coming soon"}</span>
                     </span>
                   </div>
                 );
