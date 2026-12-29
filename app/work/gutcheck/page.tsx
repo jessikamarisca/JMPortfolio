@@ -45,7 +45,7 @@ export default function GutCheckCase() {
         { id: "call", label: "The hardest call" },
         { id: "learned", label: "What we learned" },
       ]}
-      next={{ href: "/work/memori", label: "Next case · 02", title: <>Memori, <span className="serif">a native journal</span></>, style: { background: "var(--lilac)" } }}
+      next={{ href: "/work/firstlight", label: "Next case · 02", title: <>FirstLight, <span className="serif">your morning as a story</span></>, style: { background: "#1F2A5A", color: "#FFFFFF" } }}
     >
       <Summary
         accent={ELECTRIC}

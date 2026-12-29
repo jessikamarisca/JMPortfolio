@@ -27,7 +27,7 @@ const ROWS: { img: { src: string; alt: string; width: number; height: number }; 
 export default function SphereCase() {
   return (
     <CaseLayout
-      meta="05 — Sphere · iOS app concept · Master’s in UX Design, Elisava · 2023"
+      meta="06 — Sphere · iOS app concept · Master’s in UX Design, Elisava · 2023"
       title={["Mood trackers ask how you feel.", <>Sphere helps you <span className="serif" style={{ letterSpacing: "-0.03em" }}>do something about it.</span></>]}
       lede="A mood tracker that turns a daily check-in into activities nearby, picked for how you feel. Designed during my master’s at Elisava in Barcelona. Zama Health acquired it to rebuild the whole flow for US college athletes, and I led that 0-to-1 product design."
       hero={

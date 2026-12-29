@@ -20,7 +20,22 @@ const PETALS = Array.from({ length: 10 }, (_, k) => k * 36);
 
 const ROWS: WorkRow[] = [
   {
-    n: "02", title: "Memori", href: "/work/memori", bg: "var(--lilac)",
+    n: "02", title: "FirstLight", href: "/work/firstlight", bg: "#1F2A5A",
+    line: "Same sleep, three different verdicts. A morning story that explains every number it shows.",
+    meta: "Apple Developer Academy · Solo iOS app · 2026",
+    preview: (
+      <div style={{ position: "relative", width: "100%", height: "100%", background: "radial-gradient(60% 55% at 70% 110%, rgba(255, 201, 139, .55), rgba(255, 201, 139, 0) 70%), linear-gradient(180deg, #0B1026, #1F2A5A 70%, #3D4A80)", color: "#FFFFFF", overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: 22, top: 20, display: "flex", flexDirection: "column", gap: 4 }}>
+          <span className="serif" style={{ fontSize: 44, lineHeight: 0.9 }}>FirstLight</span>
+          <span style={{ fontSize: 13, fontWeight: 600 }}>HealthKit · SwiftUI</span>
+        </div>
+        <span style={{ position: "absolute", left: 22, bottom: 20, padding: "6px 10px", borderRadius: 3, background: "#FFC98B", color: "#0E0F14", fontSize: 12, fontWeight: 800 }}>A score you can explain</span>
+        <MiniPhone className="fl1" width={124} img={{ src: "/images/firstlight/today.jpg", alt: "", width: 603, height: 1311 }} style={{ right: 44, top: 22 }} />
+      </div>
+    ),
+  },
+  {
+    n: "03", title: "Memori", href: "/work/memori", bg: "var(--lilac)",
     line: "A keepsake box, not a scrapbook. A native journal for a day’s photos, lines and songs.",
     meta: "Apple Developer Academy · iOS app · 2026",
     preview: (
@@ -35,7 +50,7 @@ const ROWS: WorkRow[] = [
     ),
   },
   {
-    n: "03", title: "Betty", href: "/work/betty", bg: "#2D2AD6",
+    n: "04", title: "Betty", href: "/work/betty", bg: "#2D2AD6",
     line: "Alicorp’s private AI, redesigned so researchers could trust it.",
     meta: "Alicorp · AI product design lead · 2025",
     preview: (
@@ -50,7 +65,7 @@ const ROWS: WorkRow[] = [
     ),
   },
   {
-    n: "04", title: "Insuma", href: "/work/insuma", bg: "#E8481E",
+    n: "05", title: "Insuma", href: "/work/insuma", bg: "#E8481E",
     line: "41 experiments to get customers buying without a sales rep.",
     meta: "Alicorp · Growth & experimentation · 2025",
     preview: (
@@ -65,7 +80,7 @@ const ROWS: WorkRow[] = [
     ),
   },
   {
-    n: "05", title: "Sphere", href: "/work/sphere", bg: "#000099",
+    n: "06", title: "Sphere", href: "/work/sphere", bg: "#000099",
     line: "From master’s project to Zama Health’s product, later acquired by Volt Athletics.",
     meta: "Elisava · Wellbeing · 2023",
     preview: (
@@ -119,7 +134,7 @@ export default function Home() {
               Peruvian product designer. I started in graphic design for fashion and e-commerce, did my UX master’s at Elisava in Barcelona, and I’m now at the Apple Developer Academy in Naples, learning to build everything I design.
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 16 }}>
-              <span style={{ fontWeight: 700 }}>Now: App 02 / 09 · Gut Check</span>
+              <span style={{ fontWeight: 700 }}>Now: App 03 / 09 · FirstLight</span>
               <span>Open to roles in Europe, the US and remote</span>
               <Link className="ul tap" href="#work" style={{ alignSelf: "flex-start", fontWeight: 700 }}>See selected work ↓</Link>
             </div>
@@ -137,7 +152,7 @@ export default function Home() {
         <section id="work" className="wrap" style={{ paddingBlock: "clamp(64px, 8vw, 120px)", display: "flex", flexDirection: "column", gap: 32, scrollMarginTop: 16 }}>
           <div className="section-head reveal">
             <h2 className="h-section">Selected work</h2>
-            <span className="serif" style={{ fontSize: 28 }}>(05)</span>
+            <span className="serif" style={{ fontSize: 28 }}>(06)</span>
           </div>
 
           <Link className="feature reveal" href="/work/gutcheck" style={{ background: "radial-gradient(60% 70% at 0% 0%, rgba(91, 63, 214, .75), rgba(91, 63, 214, 0) 70%), radial-gradient(45% 55% at 100% 100%, rgba(242, 187, 5, .22), rgba(242, 187, 5, 0) 70%), #0B0B0F", color: "#FFFFFF" }}>
@@ -175,17 +190,19 @@ export default function Home() {
                 const k = i % MONTHS.length;
                 const first = k === 0;
                 return (
-                  <div key={i} className="app-tile" aria-hidden={i >= MONTHS.length} style={k === 1 ? { background: "#3939FF", color: "#FFFFFF" } : { background: first ? "var(--lilac)" : k % 2 ? "var(--paper-2)" : "#E4D7C5" }}>
+                  <div key={i} className="app-tile" aria-hidden={i >= MONTHS.length} style={k === 1 ? { background: "#3939FF", color: "#FFFFFF" } : k === 2 ? { background: "#1F2A5A", color: "#FFFFFF" } : { background: first ? "var(--lilac)" : k % 2 ? "var(--paper-2)" : "#E4D7C5" }}>
                     {first ? (
                       <Image src="/images/memori/icon.png" alt="Memori app icon" width={900} height={900} sizes="72px" style={{ width: 72, height: 72, borderRadius: 16 }} />
                     ) : k === 1 ? (
                       <Image src="/images/gutcheck/icon.png" alt="Gut Check app icon" width={1024} height={1024} sizes="72px" style={{ width: 72, height: 72, borderRadius: 16 }} />
+                    ) : k === 2 ? (
+                      <Image src="/images/firstlight/app-icon.png" alt="FirstLight app icon" width={1024} height={1024} sizes="72px" style={{ width: 72, height: 72, borderRadius: 16 }} />
                     ) : (
                       <span aria-hidden="true" style={{ fontWeight: 800, fontSize: 72, letterSpacing: "-0.06em", lineHeight: 0.8, opacity: 0.6 }}>{String(k + 1).padStart(2, "0")}</span>
                     )}
                     <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
                       <span className="serif" style={{ fontSize: 34, lineHeight: 1 }}>{m}</span>
-                      <span style={{ fontSize: 15, fontWeight: 700 }}>{first ? "Memori" : k === 1 ? "Gut Check" : "Coming soon"}</span>
+                      <span style={{ fontSize: 15, fontWeight: 700 }}>{first ? "Memori" : k === 1 ? "Gut Check" : k === 2 ? "FirstLight" : "Coming soon"}</span>
                     </span>
                   </div>
                 );
