@@ -17,6 +17,8 @@ const PATH = [
   { where: "Fahrenheit DDB · Falabella", role: "Art direction, graphic design", when: "2014–20" },
 ];
 const PETALS = Array.from({ length: 10 }, (_, k) => k * 36);
+/** Los meses que ya tienen app enlazan a su caso de estudio (Oct, Nov, Dec). */
+const APP_CASES: (string | undefined)[] = ["/work/memori", "/work/gutcheck", "/work/firstlight"];
 
 const ROWS: WorkRow[] = [
   {
@@ -189,8 +191,11 @@ export default function Home() {
               {[...MONTHS, ...MONTHS].map((m, i) => {
                 const k = i % MONTHS.length;
                 const first = k === 0;
+                const copy = i >= MONTHS.length; // la cinta se duplica para el efecto infinito: la copia no se anuncia ni se enfoca
+                const href = APP_CASES[k];
+                const Tile = href ? Link : "div";
                 return (
-                  <div key={i} className="app-tile" aria-hidden={i >= MONTHS.length} style={k === 1 ? { background: "#3939FF", color: "#FFFFFF" } : k === 2 ? { background: "#1F2A5A", color: "#FFFFFF" } : { background: first ? "var(--lilac)" : k % 2 ? "var(--paper-2)" : "#E4D7C5" }}>
+                  <Tile key={i} href={href ?? ""} className="app-tile" aria-hidden={copy} tabIndex={copy ? -1 : undefined} style={k === 1 ? { background: "#3939FF", color: "#FFFFFF" } : k === 2 ? { background: "#1F2A5A", color: "#FFFFFF" } : { background: first ? "var(--lilac)" : k % 2 ? "var(--paper-2)" : "#E4D7C5" }}>
                     {first ? (
                       <Image src="/images/memori/icon.png" alt="Memori app icon" width={900} height={900} sizes="72px" style={{ width: 72, height: 72, borderRadius: 16 }} />
                     ) : k === 1 ? (
@@ -204,7 +209,7 @@ export default function Home() {
                       <span className="serif" style={{ fontSize: 34, lineHeight: 1 }}>{m}</span>
                       <span style={{ fontSize: 15, fontWeight: 700 }}>{first ? "Memori" : k === 1 ? "Gut Check" : k === 2 ? "FirstLight" : "Coming soon"}</span>
                     </span>
-                  </div>
+                  </Tile>
                 );
               })}
             </div>
@@ -261,9 +266,13 @@ export default function Home() {
 
       <footer className="site-footer">
           <div className="wrap" style={{ paddingBlock: "clamp(48px, 6vw, 88px) 32px", display: "flex", flexDirection: "column", gap: 36 }}>
-            <a className="ul reveal" href={`mailto:${CONTACT.email}`} style={{ alignSelf: "flex-start", color: "var(--paper)", fontWeight: 800, fontSize: "clamp(40px, 4.6vw, 68px)", lineHeight: 0.95, letterSpacing: "-0.045em" }}>
-              Let’s <span className="serif" style={{ color: "var(--accent)" }}>talk.</span>
-            </a>
+            {/* Sin mailto: el email se ve y se puede copiar, sin abrir ninguna app de correo. */}
+            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              <h2 style={{ color: "var(--paper)", fontWeight: 800, fontSize: "clamp(40px, 4.6vw, 68px)", lineHeight: 0.95, letterSpacing: "-0.045em" }}>
+                Let’s <span className="serif" style={{ color: "var(--accent)" }}>talk.</span>
+              </h2>
+              <span style={{ color: "var(--paper)", fontWeight: 600, fontSize: "clamp(20px, 2vw, 28px)", letterSpacing: "-0.01em", userSelect: "all" }}>{CONTACT.email}</span>
+            </div>
             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 16, fontSize: 16, fontWeight: 600, borderTop: "1px solid rgba(246,238,227,0.3)", paddingTop: 20 }}>
               <ContactLinks />
               <span className="tap">Designed and built by me · 2026</span>

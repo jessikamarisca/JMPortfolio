@@ -146,6 +146,7 @@ h1, h2, h3, p, figure, dl, dd, blockquote { margin: 0; }
 .marq:hover .track { animation-play-state: paused; }
 .app-tile { flex: 0 0 auto; width: 240px; height: 240px; padding: 20px; border-radius: 6px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 500ms var(--ease); }
 .app-tile:hover { transform: rotate(-3deg) translateY(-6px); }
+a.app-tile { text-decoration: none; color: inherit; }
 
 @keyframes turn { to { transform: rotate(360deg); } }
 .flower { animation: turn 24s linear infinite; }

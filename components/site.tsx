@@ -27,7 +27,6 @@ export function ContactLinks({ light = true }: { light?: boolean }) {
   const color = light ? "var(--paper)" : "var(--ink)";
   return (
     <span style={{ display: "flex", flexWrap: "wrap", gap: "4px 24px" }}>
-      <a className="ul tap" style={{ color }} href={`mailto:${CONTACT.email}`}>Email</a>
       <a className="ul tap" style={{ color }} href={CONTACT.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
       {CONTACT.github && (
         <a className="ul tap" style={{ color }} href={CONTACT.github} target="_blank" rel="noreferrer">GitHub</a>
@@ -41,7 +40,11 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="wrap" style={{ paddingBlock: 32, display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 16, fontSize: 16, fontWeight: 600 }}>
-        <ContactLinks />
+        {/* El email en texto (se selecciona con un clic): sin mailto, no abre ninguna app de correo. */}
+        <span style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 24px" }}>
+          <span style={{ color: "var(--paper)", userSelect: "all" }}>{CONTACT.email}</span>
+          <ContactLinks />
+        </span>
         <span className="tap">Designed and built by me · 2026</span>
       </div>
     </footer>
